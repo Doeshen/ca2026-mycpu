@@ -1,0 +1,34 @@
+{
+ "schema": 2,
+ "student": "Q36141375",
+ "email": "doeshen920627@gmail.com",
+ "head": "ded84a45fd094c448cfd6e4c9adfb4dd586c5e22",
+ "base": "59c268b0387db8742f5bfad0843ad12a987698bc",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "2-rv32im/src/main/scala/mycpu/rv32im/Decode.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Divider.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Execute.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Multiplier.scala"
+ ],
+ "change_sha256": "9764cdd56688d87293167fcca4abc9a0aa136cbcb47a5b77aabbb9b53e6a503b",
+ "questions": [
+  {
+   "file": "2-rv32im/src/main/scala/mycpu/rv32im/Decode.scala",
+   "line": 173,
+   "exercise": "2.1",
+   "quote": "    val rows: Seq[(Kind.Type, ControlRow)] = Seq(",
+   "prompt": "Why is it written this way and not in a similar way (another operator, width, condition or order)? What would go wrong with the other one?",
+   "answer": "Written as Seq[(Kind.Type, ControlRow)] instead of Map (or an unordered collection) to preserve explicit declaration order and allow duplicate Kind keys if needed. With a Map, insertion order is lost and duplicate keys are silently deduplicated/overwritten, causing non-deterministic decode behavior, missing/wrong control signals on overlapping kinds, or failures in decode-table and instruction-kind tests."
+  },
+  {
+   "file": "2-rv32im/src/main/scala/mycpu/rv32im/Divider.scala",
+   "line": 201,
+   "exercise": "2.3",
+   "quote": "  val difference = shifted - Cat(0.U(1.W), divisor)",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "It computes the trial remainder after subtracting the 33-bit zero-extended divisor from the shifted dividend/remainder, which decides whether the divisor fits (via its sign bit difference(32), i.e., whether the quotient bit is 1 without underflow or 0 with underflow). Its value matters in every clock cycle while the divider state machine is in Iterate (each restoring-division iteration step up to last_step). A signal/value that reads it is fits (which checks !difference(32)); it is also passed into commitIteration as trialDifference to update remainder when trialFits is true."
+  }
+ ],
+ "answered_at": "2026-12-19T04:41:49+0800"
+}
