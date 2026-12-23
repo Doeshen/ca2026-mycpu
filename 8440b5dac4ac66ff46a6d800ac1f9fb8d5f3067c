@@ -1,0 +1,35 @@
+{
+ "schema": 2,
+ "student": "Q36141375",
+ "email": "doeshen920627@gmail.com",
+ "head": "8440b5dac4ac66ff46a6d800ac1f9fb8d5f3067c",
+ "base": "9e1e12e4a19b995454de7f7bb176c147852b1002",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteChecker.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteMaster.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteSlave.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteXbar.scala",
+  "5-soc/src/main/scala/mycpu/soc/Vga.scala"
+ ],
+ "change_sha256": "7f1324eafb8d61070e896f60b6a9919a122ece1a0093ef1213ff9b652d3c9d5f",
+ "questions": [
+  {
+   "file": "5-soc/src/main/scala/mycpu/soc/Axi4LiteXbar.scala",
+   "line": 141,
+   "exercise": "5.3",
+   "quote": "  io.master.aw.ready := aw_open &&",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "It decides whether the crossbar can accept a write address from the\nmaster. AWREADY is asserted only when aw_open is true and either\nthe address is unmapped or the selected slave asserts AWREADY.\n\nIts value matters in every cycle with AWVALID asserted. When both\nAWVALID and AWREADY are high, the write address is transferred at\nthe rising clock edge.\n\nThe master's AW handshake logic reads this signal to determine\nwhether the write address has been accepted."
+  },
+  {
+   "file": "5-soc/src/main/scala/mycpu/soc/Vga.scala",
+   "line": 177,
+   "exercise": "5.6",
+   "quote": "  h_active := h < HVisible.U",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "Input: h = 640.U and HVisible = 640.\nOutput: h_active = false.B, because the visible columns\nrange from 0 to 639.\n\nIf < is replaced with <=, column 640 is incorrectly\ntreated as visible even though it belongs to the front\nporch. This produces incorrect horizontal blanking\nand an active display width of 641 instead of 640 pixels.\n\nThe VGA timing tests would fail because the active\ndisplay interval no longer matches the required\n640x480 VGA timing."
+  }
+ ],
+ "answered_at": "2026-12-24T01:16:22+0800"
+}
