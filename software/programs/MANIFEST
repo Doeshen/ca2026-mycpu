@@ -51,3 +51,5 @@ perf-q3 privileged T3
 perf-q3-late privileged T3
 
 hazards-q2 user T4
+
+serial-q3 user T4
